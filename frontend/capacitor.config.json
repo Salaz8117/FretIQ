@@ -3,39 +3,57 @@
   "appName": "FretIQ",
   "webDir": "dist",
   "server": {
-    "url": "https://your-production-domain.com",
-    "cleartext": true
+    "url": "",
+    "cleartext": false,
+    "androidScheme": "https"
   },
   "android": {
     "buildOptions": {
-      "keystorePath": "release-key.keystore",
-      "keystorePassword": "your-keystore-password",
-      "keystoreAlias": "your-alias",
-      "keystoreAliasPassword": "your-alias-password"
+      "keystorePath": "",
+      "keystorePassword": "",
+      "keystoreAlias": "",
+      "keystoreAliasPassword": ""
     },
-    "allowMixedContent": true,
-    "captureInput": true,
-    "webContentsDebuggingEnabled": true
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false,
+    "hybridContent": "override"
   },
   "ios": {
     "contentInset": "automatic",
     "scrollEnabled": true,
-    "limitsNavigationsToAppBoundDomains": true
+    "limitsNavigationsToAppBoundDomains": false,
+    "server": {
+      "cleartext": false,
+      "url": "",
+      "hybrid": "none"
+    }
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 2000,
+      "launchShowDuration": 3000,
+      "launchAutoHide": true,
       "backgroundColor": "#6366f1",
-      "showSpinner": false
+      "showSpinner": true,
+      "showSpinnerOnlyOnFirstLoad": false,
+      "androidScaleType": "CENTER_CROP",
+      "androidSplashResourceName": "splash",
+      "androidUseFullScreenImage": false,
+      "showLogo": false,
+      "icoPath": "icon.png"
     },
     "StatusBar": {
-      "style": "dark",
-      "backgroundColor": "#6366f1"
+      "style": "light",
+      "backgroundColor": "#6366f1",
+      "translucent": false
     },
     "Keyboard": {
       "resize": "body",
       "style": "dark",
       "resizeOnFullScreen": true
+    },
+    "CapacitorCookies": {
+      "list": ["*"]
     }
   }
 }
